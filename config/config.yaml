@@ -1,0 +1,56 @@
+pipeline:
+  target_samples: 2000
+  batch_size: 10
+  max_concurrent_requests: 3
+  checkpoint_interval: 100
+
+model:
+  primary: "deepseek/deepseek-chat"
+  temperature: 0.8
+  max_tokens: 4096
+  base_url: "https://openrouter.ai/api/v1"
+
+cost:
+  hard_cap_usd: 10.0
+  # DeepSeek V3 OpenRouter fiyatları (USD / 1M token)
+  input_price_per_million: 0.27
+  output_price_per_million: 1.10
+
+subdomains:
+  - name: "matematik"
+    label: "Matematiksel Akıl Yürütme"
+    weight: 0.30
+  - name: "mantık"
+    label: "Mantıksal Çıkarım"
+    weight: 0.25
+  - name: "eleştirel-düşünme"
+    label: "Eleştirel Düşünme"
+    weight: 0.25
+  - name: "bulmaca"
+    label: "Bulmaca & Muhakeme"
+    weight: 0.20
+
+difficulty_levels:
+  - name: "temel"
+    label: "Temel (Lise Düzeyi)"
+    weight: 0.40
+  - name: "orta"
+    label: "Orta (Üniversite Düzeyi)"
+    weight: 0.40
+  - name: "ileri"
+    label: "İleri (Olimpiyat/Rekabetçi Düzey)"
+    weight: 0.20
+
+quality:
+  min_instruction_chars: 20
+  min_response_chars: 50
+  min_response_words: 10
+  max_english_word_ratio: 0.05
+  dedup_cosine_threshold: 0.92
+  embedding_model: "emrecan/bert-base-turkish-cased-mean-nli-stsb-tr"
+
+output:
+  jsonl_path: "data/output/reasoning_dataset.jsonl"
+  checkpoint_path: "checkpoints/progress.json"
+  stats_path: "data/output/stats_report.json"
+  log_path: "logs/pipeline.log"

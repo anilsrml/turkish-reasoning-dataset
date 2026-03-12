@@ -1,0 +1,50 @@
+# Ortam değişkenleri — asla commit etme
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Sanal ortam
+.venv/
+venv/
+env/
+ENV/
+
+# Üretilen veri dosyaları (büyük olabilir)
+data/output/*.jsonl
+data/output/*.json
+
+# Checkpoint'ler (geçici durum, sadece içerik ignore)
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Log dosyaları
+logs/*
+!logs/.gitkeep
+*.log
+
+# HuggingFace / model cache
+.cache/
+*.safetensors
+*.bin
+*.pt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test çıktıları
+old-data/
